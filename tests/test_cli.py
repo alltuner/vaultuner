@@ -59,8 +59,8 @@ class TestConfigSet:
 class TestConfigShow:
     @patch("vaultuner.cli.get_keyring_value")
     def test_shows_configured(self, mock_get):
-        mock_get.side_effect = (
-            lambda key: "value" if key == "bws_access_token" else "org-123"
+        mock_get.side_effect = lambda key: (
+            "value" if key == "bws_access_token" else "org-123"
         )
         result = runner.invoke(app, ["config", "show"])
         assert result.exit_code == 0
@@ -157,9 +157,7 @@ class TestListSecrets:
             MagicMock(key="myproject/api-key"),
         ]
         client = MagicMock()
-        client.secrets().list.return_value = MagicMock(
-            data=MagicMock(data=secrets)
-        )
+        client.secrets().list.return_value = MagicMock(data=MagicMock(data=secrets))
         mock_client.return_value = client
 
         result = runner.invoke(app, ["list", "-p", "@dpoblador/vaultuner"])
@@ -418,7 +416,9 @@ class TestSetDescription:
     @patch("vaultuner.cli.find_secret_by_key")
     @patch("vaultuner.cli.get_client")
     @patch("vaultuner.cli.get_settings")
-    def test_metadata_only_update_not_found(self, mock_settings, mock_client, mock_find):
+    def test_metadata_only_update_not_found(
+        self, mock_settings, mock_client, mock_find
+    ):
         """Cannot update metadata on a secret that doesn't exist without providing a value."""
         mock_settings.return_value = MagicMock(organization_id="org-123")
         mock_find.return_value = None

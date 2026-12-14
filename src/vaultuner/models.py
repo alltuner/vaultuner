@@ -1,9 +1,8 @@
 # ABOUTME: Data models for vaultuner.
 # ABOUTME: SecretPath (plain and @org/repo scoped), SecretMetadata, and note frontmatter parsing.
 
-from pydantic import BaseModel, ConfigDict
-
 import yaml
+from pydantic import BaseModel, ConfigDict
 
 DELETED_PREFIX = "_deleted_/"
 
@@ -47,7 +46,9 @@ class SecretPath(BaseModel):
 
         if is_scoped:
             if len(parts) == 4:
-                return cls(project=f"{parts[0]}/{parts[1]}", env=parts[2], name=parts[3])
+                return cls(
+                    project=f"{parts[0]}/{parts[1]}", env=parts[2], name=parts[3]
+                )
             elif len(parts) == 3:
                 return cls(project=f"{parts[0]}/{parts[1]}", name=parts[2])
             else:

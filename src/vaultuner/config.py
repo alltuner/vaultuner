@@ -109,7 +109,7 @@ def get_settings() -> Settings:
     if _settings is None:
         try:
             _settings = Settings()
-        except Exception:
+        except Exception:  # noqa: BLE001 - any load failure (validation, keyring) means unconfigured
             raise SystemExit(
                 "Credentials not configured. Run:\n"
                 "  vaultuner config set access-token <token>\n"

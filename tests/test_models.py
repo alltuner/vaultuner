@@ -282,4 +282,7 @@ class TestRenderNote:
         meta, body = parse_note(original)
         meta.description = "Now with metadata"
         result = render_note(meta, body)
-        assert result == "---\ndescription: Now with metadata\n---\nThis was the original note."
+        assert (
+            result
+            == "---\ndescription: Now with metadata\n---\nThis was the original note."
+        )

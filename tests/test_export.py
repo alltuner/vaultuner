@@ -3,7 +3,6 @@
 
 from unittest.mock import MagicMock, patch
 
-
 from vaultuner.export import (
     export_secrets,
     parse_env_file,
@@ -166,7 +165,7 @@ class TestExportSecrets:
         mock_client.return_value = client
 
         output = tmp_path / ".env"
-        added, skipped = export_secrets("myproject", output)
+        added, _skipped = export_secrets("myproject", output)
 
         assert added == 1
         assert "API_KEY" not in output.read_text()
@@ -210,7 +209,7 @@ class TestExportSecrets:
         output = tmp_path / ".env"
         output.write_text("EXISTING=value\n")
 
-        added, skipped = export_secrets("myproject", output)
+        added, _skipped = export_secrets("myproject", output)
 
         assert added == 1
         content = output.read_text()
@@ -233,7 +232,7 @@ class TestExportSecrets:
         mock_client.return_value = client
 
         output = tmp_path / ".env"
-        added, skipped = export_secrets("myproject", output)
+        added, _skipped = export_secrets("myproject", output)
 
         assert added == 1
         content = output.read_text()
