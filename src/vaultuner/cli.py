@@ -11,7 +11,6 @@ from rich.console import Console
 from rich.table import Table
 
 from vaultuner.client import find_secret_by_key, get_client, get_or_create_project
-from vaultuner.generate import generate_secret
 from vaultuner.config import (
     DEFAULT_PROJECT_NAME,
     delete_keyring_value,
@@ -20,13 +19,14 @@ from vaultuner.config import (
     is_keyring_accessible,
     set_keyring_value,
 )
+from vaultuner.generate import generate_secret
 from vaultuner.models import (
+    SecretMetadata,
     SecretPath,
     is_deleted,
     mark_deleted,
     parse_note,
     render_note,
-    SecretMetadata,
     unmark_deleted,
 )
 
@@ -175,7 +175,9 @@ def list_secrets(
 
 @app.command()
 def get(
-    path: str = typer.Argument(..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"),
+    path: str = typer.Argument(
+        ..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"
+    ),
     value_only: bool = typer.Option(
         False, "--value", "-v", help="Print only the value"
     ),
@@ -210,7 +212,9 @@ def get(
 
 @app.command()
 def set(
-    path: str = typer.Argument(..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"),
+    path: str = typer.Argument(
+        ..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"
+    ),
     value: str | None = typer.Argument(None, help="Secret value"),
     note: str | None = typer.Option(None, "--note", "-n", help="Optional note"),
     description: str | None = typer.Option(
@@ -297,7 +301,9 @@ def set(
 
 @app.command()
 def delete(
-    path: str = typer.Argument(..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"),
+    path: str = typer.Argument(
+        ..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"
+    ),
     force: bool = typer.Option(False, "--force", "-f", help="Skip confirmation"),
     permanent: bool = typer.Option(False, "--permanent", help="Permanently delete"),
 ):
@@ -343,7 +349,9 @@ def delete(
 
 @app.command()
 def restore(
-    path: str = typer.Argument(..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"),
+    path: str = typer.Argument(
+        ..., help="Secret path: PROJECT/[ENV/]NAME or @ORG/REPO/[ENV/]NAME"
+    ),
 ):
     """Restore a soft-deleted secret."""
     settings = get_settings()
@@ -407,10 +415,16 @@ def projects():
 @app.command()
 def generate(
     length: int = typer.Option(24, "--length", "-l", help="Length of generated secret"),
-    no_lowercase: bool = typer.Option(False, "--no-lowercase", help="Exclude lowercase"),
-    no_uppercase: bool = typer.Option(False, "--no-uppercase", help="Exclude uppercase"),
+    no_lowercase: bool = typer.Option(
+        False, "--no-lowercase", help="Exclude lowercase"
+    ),
+    no_uppercase: bool = typer.Option(
+        False, "--no-uppercase", help="Exclude uppercase"
+    ),
     no_numbers: bool = typer.Option(False, "--no-numbers", help="Exclude numbers"),
-    no_special: bool = typer.Option(False, "--no-special", help="Exclude special characters"),
+    no_special: bool = typer.Option(
+        False, "--no-special", help="Exclude special characters"
+    ),
     allow_ambiguous: bool = typer.Option(
         False, "--allow-ambiguous", help="Allow ambiguous characters (I, O, l, 0, 1)"
     ),

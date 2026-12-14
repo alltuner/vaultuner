@@ -4,7 +4,6 @@
 import secrets
 import string
 
-
 AMBIGUOUS_CHARS = set("IOl01")
 
 
