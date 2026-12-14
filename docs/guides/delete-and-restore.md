@@ -47,11 +47,7 @@ The secret gets its old name back, with its value and note.
 vaultuner delete myapp/old-key --permanent
 ```
 
-To remove a secret that you already deleted, give `delete` its deleted name, with the prefix. The original path no longer matches anything.
-
-```sh
-vaultuner delete _deleted_/myapp/old-key --permanent
-```
+`--permanent` also removes a secret that you already deleted. Give `delete` the original path. If a live secret and a deleted one share the path, `delete --permanent` removes the live one.
 
 :::caution[No undo]
 A permanent delete cannot be reversed.

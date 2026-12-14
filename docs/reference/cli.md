@@ -67,7 +67,7 @@ vaultuner delete myapp/api-key -f
 | Option | Description |
 |---|---|
 | `-f`, `--force` | Do not ask for confirmation. |
-| `--permanent` | Remove the secret from Bitwarden. You cannot restore it. |
+| `--permanent` | Remove the secret from Bitwarden, also when you already deleted it. You cannot restore it. |
 
 ## `restore`
 
