@@ -305,6 +305,8 @@ def delete(
     settings = get_settings()
     client = get_client()
     secret_info = find_secret_by_key(client, path)
+    if not secret_info and permanent:
+        secret_info = find_secret_by_key(client, mark_deleted(path))
     if not secret_info:
         err_console.print(f"[red]Secret not found:[/red] {path}")
         raise typer.Exit(1)

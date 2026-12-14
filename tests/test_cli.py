@@ -517,6 +517,84 @@ class TestDeleteSecret:
         assert result.exit_code == 1
         assert "not found" in result.output
 
+    @patch("vaultuner.cli.find_secret_by_key")
+    @patch("vaultuner.cli.get_client")
+    @patch("vaultuner.cli.get_settings")
+    def test_permanent_deletes_soft_deleted(
+        self, mock_settings, mock_client, mock_find
+    ):
+        mock_settings.return_value = MagicMock(organization_id="org-123")
+        deleted = {"id": "deleted-id", "key": "_deleted_/myproject/api-key"}
+        mock_find.side_effect = lambda _client, key: (
+            deleted if key == deleted["key"] else None
+        )
+        client = MagicMock()
+        mock_client.return_value = client
+
+        result = runner.invoke(
+            app, ["delete", "myproject/api-key", "--force", "--permanent"]
+        )
+        assert result.exit_code == 0
+        assert "Permanently deleted" in result.stdout
+        client.secrets().delete.assert_called_once_with(["deleted-id"])
+
+    @patch("vaultuner.cli.find_secret_by_key")
+    @patch("vaultuner.cli.get_client")
+    @patch("vaultuner.cli.get_settings")
+    def test_permanent_prefers_live_over_soft_deleted(
+        self, mock_settings, mock_client, mock_find
+    ):
+        mock_settings.return_value = MagicMock(organization_id="org-123")
+        secrets = {
+            "myproject/api-key": {"id": "live-id", "key": "myproject/api-key"},
+            "_deleted_/myproject/api-key": {
+                "id": "deleted-id",
+                "key": "_deleted_/myproject/api-key",
+            },
+        }
+        mock_find.side_effect = lambda _client, key: secrets.get(key)
+        client = MagicMock()
+        mock_client.return_value = client
+
+        result = runner.invoke(
+            app, ["delete", "myproject/api-key", "--force", "--permanent"]
+        )
+        assert result.exit_code == 0
+        client.secrets().delete.assert_called_once_with(["live-id"])
+
+    @patch("vaultuner.cli.find_secret_by_key")
+    @patch("vaultuner.cli.get_client")
+    @patch("vaultuner.cli.get_settings")
+    def test_permanent_not_found(self, mock_settings, mock_client, mock_find):
+        mock_settings.return_value = MagicMock(organization_id="org-123")
+        mock_find.return_value = None
+        client = MagicMock()
+        mock_client.return_value = client
+
+        result = runner.invoke(
+            app, ["delete", "myproject/api-key", "--force", "--permanent"]
+        )
+        assert result.exit_code == 1
+        assert "not found" in result.output
+        client.secrets().delete.assert_not_called()
+
+    @patch("vaultuner.cli.find_secret_by_key")
+    @patch("vaultuner.cli.get_client")
+    @patch("vaultuner.cli.get_settings")
+    def test_soft_delete_ignores_soft_deleted(
+        self, mock_settings, mock_client, mock_find
+    ):
+        mock_settings.return_value = MagicMock(organization_id="org-123")
+        deleted = {"id": "deleted-id", "key": "_deleted_/myproject/api-key"}
+        mock_find.side_effect = lambda _client, key: (
+            deleted if key == deleted["key"] else None
+        )
+        mock_client.return_value = MagicMock()
+
+        result = runner.invoke(app, ["delete", "myproject/api-key", "--force"])
+        assert result.exit_code == 1
+        assert "not found" in result.output
+
 
 class TestRestoreSecret:
     @patch("vaultuner.cli.find_secret_by_key")
