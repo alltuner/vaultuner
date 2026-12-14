@@ -1,0 +1,17 @@
+/getting-started/installation/ /docs/getting-started/ 301
+/getting-started/configuration/ /docs/getting-started/ 301
+/getting-started/quickstart/ /docs/getting-started/ 301
+/commands/list/ /docs/reference/cli/ 301
+/commands/get/ /docs/reference/cli/ 301
+/commands/set/ /docs/reference/cli/ 301
+/commands/generate/ /docs/reference/cli/ 301
+/commands/delete/ /docs/reference/cli/ 301
+/commands/restore/ /docs/reference/cli/ 301
+/commands/export/ /docs/guides/sync-an-env-file/ 301
+/commands/import/ /docs/guides/sync-an-env-file/ 301
+/commands/projects/ /docs/reference/cli/ 301
+/commands/config/ /docs/reference/configuration/ 301
+/concepts/naming/ /docs/guides/name-your-secrets/ 301
+/concepts/metadata/ /docs/guides/describe-a-secret/ 301
+/concepts/soft-delete/ /docs/guides/delete-and-restore/ 301
+/sitemap.xml /sitemap-index.xml 301

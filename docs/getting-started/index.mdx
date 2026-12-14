@@ -1,0 +1,71 @@
+---
+title: Getting started
+description: Install vaultuner, give it your Bitwarden credentials, and create and read your first secret.
+sidebar:
+  order: 1
+---
+
+## Install
+
+<Install installers={[
+  { label: "uv", command: "uv tool install vaultuner" },
+  { label: "From source", command: "git clone https://github.com/alltuner/vaultuner.git && cd vaultuner && uv sync" },
+]} />
+
+To run it once without installing, put `uvx` in front: `uvx vaultuner list`. To check the install, run `vaultuner --version`.
+
+## Requirements
+
+- Python 3.11 to 3.14.
+- A [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) account.
+- macOS, to keep credentials in the Keychain. On another system, use [environment variables](/docs/reference/configuration/#environment-variables).
+
+## Get your credentials
+
+vaultuner needs two values from Bitwarden.
+
+1. The access token. In the [Bitwarden web vault](https://vault.bitwarden.com/), open Secrets Manager, then Machine accounts. Create a machine account or pick one, and create an access token for it.
+2. The organization ID. Open your organization in the vault and copy its ID from the organization settings.
+
+## Store your credentials
+
+```sh
+vaultuner config set access-token <your-access-token>
+vaultuner config set organization-id <your-org-id>
+```
+
+vaultuner keeps both values in the macOS Keychain. To check that they are set, run `vaultuner config show`.
+
+## Create and read a secret
+
+Name a secret with a path: `project/name`, or `project/env/name` when it belongs to one environment.
+
+```sh
+vaultuner set myapp/api-key "sk-abc123"
+vaultuner set myapp/prod/db-password "hunter2"
+```
+
+`get` prints the path, the value and, when there is one, the description and note. Add `--value` to print only the value.
+
+```sh
+vaultuner get myapp/prod/db-password --value
+```
+
+Because `--value` prints nothing else, you can use it in a script.
+
+```sh
+DB_PASSWORD=$(vaultuner get myapp/prod/db-password --value)
+```
+
+List what you have, for the whole organization or for one project and environment.
+
+```sh
+vaultuner list
+vaultuner list -p myapp -e prod
+```
+
+## Next steps
+
+- [Name your secrets](/docs/guides/name-your-secrets/): the path format and its scoped form.
+- [Sync an .env file](/docs/guides/sync-an-env-file/): move secrets between a project and a `.env` file.
+- [Command line](/docs/reference/cli/): every command and option.

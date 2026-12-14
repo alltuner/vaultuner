@@ -17,7 +17,7 @@ wheels/
 .env
 .claude/
 
-# MkDocs
+# Documentation build
 site/
 
 .wrangler/
