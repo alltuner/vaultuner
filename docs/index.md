@@ -1,5 +1,4 @@
 ---
-tagline: Readable secret paths for Bitwarden Secrets Manager.
 lede: Bitwarden names every secret by UUID. vaultuner names them by path, such as `myapp/prod/db-password`, so you can read, write and sync them from a shell.
 install:
   - label: uv
