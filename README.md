@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://brand.alltuner.com/logos/vaultuner/horizontal.png" alt="vaultuner" width="500">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://brand.alltuner.com/logos/vaultuner/carved/horizontal-on-dark.svg">
+    <img src="https://brand.alltuner.com/logos/vaultuner/carved/horizontal.svg" alt="vaultuner">
+  </picture>
 </p>
 
 <p align="center">
