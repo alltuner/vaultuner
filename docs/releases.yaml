@@ -1,0 +1,5 @@
+# ABOUTME: Short texts that open a version on the changelog page, written by hand for the releases that need one.
+# ABOUTME: The key is the version without "v". The build fails if the changelog has no such version.
+
+"0.1.13": |
+  Secrets can have a description, and a path can start with a GitHub repo, such as `@owner/repo/prod/api-key`.
