@@ -1,0 +1,32 @@
+# ABOUTME: Runs the tests on the oldest and newest Python the package supports.
+# ABOUTME: Runs on every pull request and on main.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The oldest and newest versions in requires-python. A change that needs a
+  # newer Python than the package promises fails here.
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Run the tests on Python 3.11
+        run: uv run --locked --python 3.11 pytest
+
+      - name: Run the tests on Python 3.15
+        run: uv run --locked --python 3.15 pytest
