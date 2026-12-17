@@ -18,8 +18,10 @@ concurrency:
 jobs:
   # The oldest and newest versions in requires-python. A change that needs a
   # newer Python than the package promises fails here.
+  # macOS: vaultuner keeps its credentials in the macOS keychain and refuses
+  # keyring storage elsewhere, so the keyring tests need a Mac.
   python:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 

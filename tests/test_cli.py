@@ -12,7 +12,9 @@ from vaultuner.cli import (
     unmark_deleted,
 )
 
-runner = CliRunner()
+# A fixed wide terminal, so Rich does not wrap messages and the asserts do not
+# depend on the width of the terminal that runs the tests.
+runner = CliRunner(env={"COLUMNS": "200"})
 
 
 class TestIsDeleted:
