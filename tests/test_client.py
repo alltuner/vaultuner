@@ -65,6 +65,42 @@ class TestGetClient:
         assert captured_path is not None
         assert not captured_path.exists()
 
+    @patch("vaultuner.client.BitwardenClient")
+    @patch("vaultuner.client.client_settings_from_dict")
+    @patch("vaultuner.client.get_settings")
+    def test_cleans_up_state_file_when_login_fails(
+        self, mock_settings, mock_client_settings, mock_client_class
+    ):
+        """A failed login must not leave the state file, which may hold auth, on disk."""
+        from pathlib import Path
+
+        from vaultuner.client import get_client
+
+        settings = MagicMock()
+        settings.api_url = "https://api.example.com"
+        settings.identity_url = "https://identity.example.com"
+        settings.access_token.get_secret_value.return_value = "test-token"
+        mock_settings.return_value = settings
+
+        client = MagicMock()
+        mock_client_class.return_value = client
+
+        captured_path = None
+
+        def failing_login(token, path):
+            nonlocal captured_path
+            captured_path = Path(path)
+            captured_path.write_text("{}")
+            raise RuntimeError("login failed")
+
+        client.auth().login_access_token.side_effect = failing_login
+
+        with pytest.raises(RuntimeError, match="login failed"):
+            get_client()
+
+        assert captured_path is not None
+        assert not captured_path.exists()
+
 
 class TestGetOrCreateProject:
     @patch("vaultuner.client.get_settings")
