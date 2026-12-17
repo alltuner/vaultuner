@@ -22,9 +22,7 @@ def get_client() -> BitwardenClient:
             }
         )
     )
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".json", delete=False, delete_on_close=False
-    ) as f:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
         state_path = Path(f.name)
     client.auth().login_access_token(
         settings.access_token.get_secret_value(), str(state_path)
