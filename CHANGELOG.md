@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.1.15](https://github.com/alltuner/vaultuner/compare/v0.1.14...v0.1.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* delete the login state file when login fails ([#92](https://github.com/alltuner/vaultuner/issues/92)) ([4b00543](https://github.com/alltuner/vaultuner/commit/4b0054366a170bde979c5fec974dff1115b3a53a))
+* log in on Python 3.11, and allow Python 3.15 ([#90](https://github.com/alltuner/vaultuner/issues/90)) ([6965ef0](https://github.com/alltuner/vaultuner/commit/6965ef01bfc496496fb2d2ad9ee1752477d00570))
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/checkout action to v7 ([#62](https://github.com/alltuner/vaultuner/issues/62)) ([1a2224b](https://github.com/alltuner/vaultuner/commit/1a2224be599ac12d711f609ac42a9f3c616afd56))
+* **deps:** update astral-sh/setup-uv action to v10 ([#66](https://github.com/alltuner/vaultuner/issues/66)) ([49b2ff5](https://github.com/alltuner/vaultuner/commit/49b2ff59e46900b02f48c73c02e7a76325feccfb))
+* **deps:** update dependency uv_build to &gt;=0.13.16,&lt;0.14.0 ([#70](https://github.com/alltuner/vaultuner/issues/70)) ([925398b](https://github.com/alltuner/vaultuner/commit/925398b2f4b8a9fc10b50405e74eef435365750c))
+* **deps:** update python docker tag to v3.15 ([#91](https://github.com/alltuner/vaultuner/issues/91)) ([08347d0](https://github.com/alltuner/vaultuner/commit/08347d095a03b84d47efcd527acfaa4b841a6613))
+
+
+### Documentation Updates
+
+* keep the README logo readable on white pages in dark mode ([#88](https://github.com/alltuner/vaultuner/issues/88)) ([03420e7](https://github.com/alltuner/vaultuner/commit/03420e77c67a63da6a377a046630ca21b4486d31))
+* use docs kit 0.5.3 ([#81](https://github.com/alltuner/vaultuner/issues/81)) ([b8ccf20](https://github.com/alltuner/vaultuner/commit/b8ccf20a1f2a1c19cc0bc6de24ca046c96708088))
+* use docs kit 0.5.4 ([#83](https://github.com/alltuner/vaultuner/issues/83)) ([d56b8e5](https://github.com/alltuner/vaultuner/commit/d56b8e582f1639f651a8f2d492620da11ae3a87b))
+* use docs kit 0.5.5 ([#84](https://github.com/alltuner/vaultuner/issues/84)) ([07648d1](https://github.com/alltuner/vaultuner/commit/07648d1d8c7c1b9a7e9db103b0706b8c0eb338e8))
+* use docs kit 0.5.6 ([#85](https://github.com/alltuner/vaultuner/issues/85)) ([4478f8b](https://github.com/alltuner/vaultuner/commit/4478f8bad497bb1532c4573c31a207bf62071d09))
+* use docs kit 0.5.7, with security headers ([#86](https://github.com/alltuner/vaultuner/issues/86)) ([4ab1205](https://github.com/alltuner/vaultuner/commit/4ab12059fdabbb7db27a9b22c1a3f7bc453293de))
+* use docs kit 0.6.0, with the version line and a readable changelog ([#87](https://github.com/alltuner/vaultuner/issues/87)) ([0750878](https://github.com/alltuner/vaultuner/commit/075087824c4218847c65cec779739734bd9bdcd0))
+
 ## [0.1.14](https://github.com/alltuner/vaultuner/compare/v0.1.13...v0.1.14) (2026-12-14)
 
 
