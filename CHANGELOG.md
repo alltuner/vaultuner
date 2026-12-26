@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.16](https://github.com/alltuner/vaultuner/compare/v0.1.15...v0.1.16) (2026-12-26)
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#97](https://github.com/alltuner/vaultuner/issues/97)) ([137d54f](https://github.com/alltuner/vaultuner/commit/137d54f3a372aaee1f82dd90d4bdd00802a948d8))
+* **deps:** update dependency uv_build to &gt;=0.14.0,&lt;0.15.0 ([#96](https://github.com/alltuner/vaultuner/issues/96)) ([862c2f7](https://github.com/alltuner/vaultuner/commit/862c2f763eadd35946a76d62b0188c26535b6779))
+
+
+### Documentation Updates
+
+* open vaultuner 0.1.15 on the changelog page with a short text ([#94](https://github.com/alltuner/vaultuner/issues/94)) ([30e8bc6](https://github.com/alltuner/vaultuner/commit/30e8bc6982537407d1bc645c313d8394e807554c))
+
+
+### CI/CD Changes
+
+* run the macOS jobs on the project's own macOS VMs when they have capacity ([#99](https://github.com/alltuner/vaultuner/issues/99)) ([2c2c9a7](https://github.com/alltuner/vaultuner/commit/2c2c9a7817015de9341926e2fdffb1f9403eb35a))
+* run the tests on Python 3.11 and 3.15 for every pull request ([#93](https://github.com/alltuner/vaultuner/issues/93)) ([f952987](https://github.com/alltuner/vaultuner/commit/f952987e96fe3f137c8399c0f5c72f82a702e749))
+
+
+### Build System
+
+* deploy the site with cf instead of wrangler ([#98](https://github.com/alltuner/vaultuner/issues/98)) ([0162de7](https://github.com/alltuner/vaultuner/commit/0162de79058a20c073cc17fcbfe529e4c0e88ab0))
+
 ## [0.1.15](https://github.com/alltuner/vaultuner/compare/v0.1.14...v0.1.15) (2026-12-17)
 
 
