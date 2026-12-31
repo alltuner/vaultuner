@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.1.16](https://github.com/alltuner/vaultuner/compare/v0.1.15...v0.1.16) (2026-12-29)
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#97](https://github.com/alltuner/vaultuner/issues/97)) ([137d54f](https://github.com/alltuner/vaultuner/commit/137d54f3a372aaee1f82dd90d4bdd00802a948d8))
+* **deps:** update dependency cryptography to v50 [security] ([#105](https://github.com/alltuner/vaultuner/issues/105)) ([2dbaf07](https://github.com/alltuner/vaultuner/commit/2dbaf079565cf581fa7449dc5f69a9a817344f20))
+* **deps:** update dependency pydantic-settings to v2.14.2 [security] ([#103](https://github.com/alltuner/vaultuner/issues/103)) ([b9af23e](https://github.com/alltuner/vaultuner/commit/b9af23e56b4663be7525e0c0207327b4f5023cf8))
+* **deps:** update dependency pygments to v2.20.0 [security] ([#104](https://github.com/alltuner/vaultuner/issues/104)) ([9bf9336](https://github.com/alltuner/vaultuner/commit/9bf933623c6dbcfe7d348e34511a2c433e1fdbc3))
+* **deps:** update dependency pytest to v9.0.3 [security] ([#101](https://github.com/alltuner/vaultuner/issues/101)) ([384dba4](https://github.com/alltuner/vaultuner/commit/384dba42f894da1455633065ae81bece2e621d46))
+* **deps:** update dependency python-dotenv to v1.2.2 [security] ([#102](https://github.com/alltuner/vaultuner/issues/102)) ([5284b88](https://github.com/alltuner/vaultuner/commit/5284b88620d4642833d70c268c439d3509ea18f6))
+* **deps:** update dependency uv_build to &gt;=0.14.0,&lt;0.15.0 ([#96](https://github.com/alltuner/vaultuner/issues/96)) ([862c2f7](https://github.com/alltuner/vaultuner/commit/862c2f763eadd35946a76d62b0188c26535b6779))
+
+
+### Documentation Updates
+
+* open vaultuner 0.1.15 on the changelog page with a short text ([#94](https://github.com/alltuner/vaultuner/issues/94)) ([30e8bc6](https://github.com/alltuner/vaultuner/commit/30e8bc6982537407d1bc645c313d8394e807554c))
+
+
+### CI/CD Changes
+
+* run the macOS jobs on the project's own macOS VMs when they have capacity ([#99](https://github.com/alltuner/vaultuner/issues/99)) ([2c2c9a7](https://github.com/alltuner/vaultuner/commit/2c2c9a7817015de9341926e2fdffb1f9403eb35a))
+* run the PR title check on pull_request, like the other tool repos ([#100](https://github.com/alltuner/vaultuner/issues/100)) ([3ed5944](https://github.com/alltuner/vaultuner/commit/3ed5944168fe5b3711f0e67bdaf03d7eb4fb4d25))
+* run the tests on Python 3.11 and 3.15 for every pull request ([#93](https://github.com/alltuner/vaultuner/issues/93)) ([f952987](https://github.com/alltuner/vaultuner/commit/f952987e96fe3f137c8399c0f5c72f82a702e749))
+
+
+### Build System
+
+* deploy the site with cf instead of wrangler ([#98](https://github.com/alltuner/vaultuner/issues/98)) ([0162de7](https://github.com/alltuner/vaultuner/commit/0162de79058a20c073cc17fcbfe529e4c0e88ab0))
+
 ## [0.1.15](https://github.com/alltuner/vaultuner/compare/v0.1.14...v0.1.15) (2026-12-17)
 
 
