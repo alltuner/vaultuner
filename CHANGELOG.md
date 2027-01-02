@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.17](https://github.com/alltuner/vaultuner/compare/v0.1.16...v0.1.17) (2027-01-02)
+
+
+### Miscellaneous Chores
+
+* name All Tuner Labs, S.L. as the copyright holder ([#106](https://github.com/alltuner/vaultuner/issues/106)) ([542294b](https://github.com/alltuner/vaultuner/commit/542294b0e4b6e3dfa59b4514c23d46005409bf54))
+
 ## [0.1.16](https://github.com/alltuner/vaultuner/compare/v0.1.15...v0.1.16) (2026-12-29)
 
 
